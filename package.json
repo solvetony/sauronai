@@ -1,0 +1,33 @@
+{
+  "name": "sauronai",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "worker": "node --env-file-if-exists=.env worker.js",
+    "test": "node --test tests/unit.js tests/voice.js tests/coin-query.js tests/coin-names.js",
+    "test:live": "node --env-file=.env --test tests/live.js",
+    "lint": "eslint app lib tests worker.js",
+    "voice:models": "node scripts/prepare-whisper-models.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "echarts": "^6.1.0",
+    "next": "^16.5.1",
+    "parakeet.js": "^1.4.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "webslm": "^0.20.0",
+    "webslm-react": "^0.20.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "eslint": "^10.17.0",
+    "neostandard": "^0.14.2"
+  }
+}
