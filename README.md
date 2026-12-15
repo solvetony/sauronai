@@ -2,6 +2,13 @@
 
 **Your always-on crypto market intelligence agent.**
 
+[![Live](https://img.shields.io/badge/Live-sauronai.solanaindex.top-2346bd?style=flat-square)](https://sauronai.solanaindex.top)
+[![Demo](https://img.shields.io/badge/Demo-YouTube-FF0000?style=flat-square)](https://youtu.be/XhUfviS-6Ww)
+[![CoinGecko](https://img.shields.io/badge/Data-CoinGecko-8DC63F?style=flat-square)](https://www.coingecko.com/)
+[![License](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
+
+*Click the image to watch the demo on YouTube.*
+
 SauronAI is a conversational market research and autonomous monitoring agent powered by CoinGecko and GeckoTerminal data, with a focus on the Solana ecosystem.
 
 Research tokens, discover liquidity pools, analyze market movements, inspect public wallets and configure persistent market monitoring through a single conversational interface.
@@ -225,6 +232,9 @@ The monitoring worker must remain running for autonomous background monitoring.
 
 ### Production
 
+A public deployment runs at **[https://sauronai.solanaindex.top](https://sauronai.solanaindex.top)**.
+
+
 Build and start the application:
 
 ```bash
@@ -429,7 +439,29 @@ The test suite covers market data handling, monitoring conditions, concurrent ch
 
 ## Screenshots
 
-<!-- Add 2–4 actual application screenshots here before submission. -->
+### Market Intelligence
+
+![SauronAI market research interface with Solana intelligence, voice typing and autonomous monitoring](screens/01.png)
+
+Explore the Solana ecosystem through natural-language queries, public blockchain addresses and 24 interactive analytical widgets covering token discovery, historical charts, market analysis, portfolios and tokenized assets. The interface also supports private, browser-based voice typing with automatic language detection.
+
+### Autonomous Liquidity Monitoring
+
+![Solana liquidity pool discovery and persistent autonomous monitoring](screens/02.png)
+
+Discover Solana liquidity pools, compare liquidity and trading volume, and delegate monitoring tasks to the autonomous agent with a single click. The agent independently tracks selected pools and detects significant liquidity changes, even when the user is offline.
+
+### Interactive On-Chain Market Analysis
+
+![Interactive Solana liquidity and trading volume analysis powered by CoinGecko](screens/03.png)
+
+Transform on-chain market data into interactive visualizations directly within the conversation. Compare liquidity against trading volume, explore token price movements, filter market data and export analytical results for further research.
+
+### Early-Stage Token and Memecoin Discovery
+
+![Solana and Pump.fun token discovery with liquidity and trading activity analysis](screens/04.png)
+
+Explore emerging Solana markets and Pump.fun liquidity pools. Analyze liquidity, trading volume, price movements and buying activity to identify emerging market trends and potential liquidity risks while autonomous monitoring continues in the background.
 
 ## Hackathon
 
