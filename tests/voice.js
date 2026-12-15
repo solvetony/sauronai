@@ -85,18 +85,20 @@ test('selfHostSource probes optional files as null', async (t) => {
   assert.equal(buf.byteLength, 3)
 })
 
-test('production never falls back to the Hub', async (t) => {
+test('defaults to Hugging Face in the browser; self-host is optional', async (t) => {
   const original = globalThis.fetch
   t.after(() => { globalThis.fetch = original })
   globalThis.fetch = async () => ({ ok: false, status: 404, arrayBuffer: async () => new ArrayBuffer(0) })
+  const hub = await resolveSpeechSource('whisper-small')
+  assert.equal(hub.selfHosted, false)
+  assert.equal(hub.source, 'openai/whisper-small')
   await assert.rejects(
     () => resolveSpeechSource('whisper-small', { requireSelfHost: true }),
-    /not self-hosted|voice:models/
+    /not on this origin|voice:models/
   )
-  // Dev may use the Hub when public/models is missing.
-  const dev = await resolveSpeechSource('whisper-small', { requireSelfHost: false })
-  assert.equal(dev.selfHosted, false)
-  assert.equal(dev.source, 'openai/whisper-small')
+  // preferSelfHost still uses Hub when public/models is missing
+  const optional = await resolveSpeechSource('whisper-small', { preferSelfHost: true })
+  assert.equal(optional.selfHosted, false)
 })
 
 test('formatBytes is compact', () => {

@@ -314,20 +314,20 @@ Multilingual model; auto language (including English and Russian); transcribe mo
 
 ### Model loading in the browser
 
-Whisper weights are ordinary static files the **browser fetches and runs locally** (not a backend model service):
+By default the **user's browser downloads weights from Hugging Face** (webslm caches them in OPFS). The app server does not serve the model.
 
-1. **Same-origin** (production): `npm run voice:models` writes `public/models/whisper-small/`; the tab loads `https://<app>/models/...`.
-2. **Hugging Face in the browser** (dev): webslm downloads the checkpoint into the user's own OPFS cache.
+| Source | When |
+| --- | --- |
+| **Hugging Face (default)** | `openai/whisper-small` and Parakeet TDT via hub loaders |
+| Optional same-origin files | Only with `npm run voice:models` + explicit self-host preference |
 
-Default checkpoint is **`openai/whisper-small`** (multilingual, Q8) for better recognition of crypto names such as *Solana*. If Small cannot initialize (memory / GPU), the app falls back to **`openai/whisper-base`**. Expect a larger first download than Tiny/Base (roughly a few hundred MB).
+Default checkpoint is **`openai/whisper-small`** (multilingual, Q8). If it cannot initialize (memory / GPU), voice is disabled — no silent switch. First run downloads ~967 MB raw weights; webslm keeps a quantized copy in the browser cache.
 
 ```bash
-npm run voice:models                 # whisper-small (default)
-npm run voice:models whisper-base    # fallback
-npm run voice:models whisper-tiny    # optional ultra-light
+# Optional: stage weights on our origin instead of calling Hugging Face
+npm run voice:models
 ```
 
-Package pins: `webslm@0.20.0`, `webslm-react@0.20.0`. Confirm the OpenAI Whisper checkpoint license before redistributing weights.
 
 ## Monitoring behavior
 
