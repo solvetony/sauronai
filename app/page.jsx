@@ -6,15 +6,6 @@ import { useVoiceInput } from './hooks/useVoiceInput'
 import Dashboard from './result'
 import VoiceInput, { VoicePanel } from './components/voice/VoiceInput'
 
-const AI_MODELS = [
-  { id: '~openai/gpt-mini-latest', label: 'GPT Mini', tag: 'fast' },
-  { id: '~anthropic/claude-haiku-latest', label: 'Claude Haiku', tag: 'fast' },
-  { id: '~deepseek/deepseek-flash-latest', label: 'DeepSeek', tag: 'cheap' },
-  { id: '~openai/gpt-sol-latest', label: 'GPT Sol', tag: 'pro' },
-  { id: 'openai/gpt-5-mini', label: 'GPT-5 Mini', tag: 'smart' },
-  { id: 'meta-llama/llama-3.3-70b-instruct', label: 'Llama 70B', tag: 'oss' }
-]
-
 const prompts = [
   { label: 'Overpay Shop', cmd: 'shop' },
   { label: 'Search Amazon', cmd: 'search wireless mouse' },
@@ -41,7 +32,7 @@ function Icon ({ path }) {
 export default function Home () {
   const [input, setInput] = useState('')
   const [aiModel, setAiModel] = useState('')
-  const { messages, sendMessage, runAction, clearChat, isThinking, ready, startupError, credits, refreshCredits } = useAgent()
+  const { messages, sendMessage, runAction, clearChat, isThinking, ready, startupError, credits, refreshCredits, aiModels } = useAgent()
   const [limit, setLimit] = useState(null)
   const visible = messages.slice(0, limit ?? messages.length)
   function send (query) {
@@ -161,18 +152,17 @@ export default function Home () {
             onClick={() => setAiModel('')}
           >Chat
           </button>
-          {AI_MODELS.map(m => (
+          {aiModels.map(m => (
             <button
               key={m.id}
               type='button'
               role='tab'
               aria-selected={aiModel === m.id}
               className={'mode-chip' + (aiModel === m.id ? ' active' : '')}
-              title={'Ask ' + m.label}
+              title={(m.family ? m.family + ' · ' : '') + (m.label || m.id) + (m.tag ? ' · ' + m.tag : '')}
               onClick={() => setAiModel(aiModel === m.id ? '' : m.id)}
             >
-              {m.label}
-              {m.tag && <small>{m.tag}</small>}
+              {m.label || m.title || m.id}
             </button>
           ))}
         </div>

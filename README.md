@@ -3,8 +3,8 @@
 Chat product that finds items and **buys them on Amazon with Zcash** (via [Overpay](https://overpay.com)), and links into the Overpay Shop. Built for the [Open for Business](https://buildz.cash/challenge/overpay) challenge.
 
 ## 1. Team
-- Name: _your name or handle_
-- Role: Full-stack
+- Name: Eugene
+- Role: Solo Founder
 
 ## 2. Project Description
 
@@ -12,15 +12,13 @@ Chat product that finds items and **buys them on Amazon with Zcash** (via [Overp
 Paying for everyday online shopping without a bank card: you paste an Amazon link (or search), see one **delivered price** (item + shipping + tax + fee), and pay from **Zcash-funded Overpay credits**. Order status stays in the chat.
 
 **Who is it for?**  
-Zcash users and anyone who wants a simple, auditable way to spend ZEC on real goods (US shipping).
+Zcash users and anyone who wants a simple, auditable way to spend ZEC on real goods.
 
 **How does it work?**  
 1. `search <query>` — Amazon product cards (Overpay Amazon Search when available) + Overpay catalog / Shop links.  
 2. `buy <amazon-url|ASIN>` — Overpay quotes a **final delivered price**.  
 3. You enter a **US address** and explicitly **Accept & pay** (merchant credits).  
 4. Track `orders`, check `credits`, optional `ai <prompt>` (Overpay AI Inference).  
-
-Optional **local voice** dictation (WebSLM / Parakeet) runs only in the browser. See [document/overpay.md](document/overpay.md) for API details.
 
 ## 3. Zcash Integration
 
@@ -44,19 +42,35 @@ The user (their session), our app server (in memory / API), and Overpay (payment
 
 **Prerequisites**
 - Node.js 24+
+- **pnpm** (see below)
 - Overpay account + credits (ZEC) and a **Developer API key** ([overpay.com/account/api_keys](https://overpay.com/account/api_keys))
 
-**Dependencies**  
-`next`, `react`, `zod` (see `package.json`). Optional browser speech: `webslm`, `parakeet.js`.
+**Install pnpm (once, globally)**
 
-**Installation steps**
+```bash
+# npm
+npm install -g pnpm
+
+# or corepack (ships with Node)
+corepack enable pnpm
+
+# Homebrew (macOS/Linux)
+brew install pnpm
+```
+
+Check: `pnpm --version` (this repo is tested with **pnpm 12**).
+
+**Install this project**
+
 ```bash
 git clone <repository-url>
 cd sauronai
-npm ci
+pnpm i
 cp .env.example .env
 # set OVERPAY_API_KEY=… in .env
 ```
+
+`pnpm i` installs from `pnpm-lock.yaml` and runs approved build scripts (`esbuild`, `protobufjs` in `pnpm-workspace.yaml`).
 
 ## 5. Running the Project
 
@@ -68,19 +82,19 @@ cp .env.example .env
 
 **Commands**
 ```bash
-npm run dev          # development
-npm run build && npm start   # production
-npm test             # unit tests
-npm run lint
+pnpm dev          # development
+pnpm build && pnpm start   # production
+pnpm test             # unit tests
+pnpm lint
 ```
 
 ## 6. Testing
 
 **Steps**
 ```bash
-npm test
-npm run lint
-npm run build
+pnpm test
+pnpm lint
+pnpm build
 ```
 
 Manual (needs credits):
@@ -106,6 +120,3 @@ Quote shows one final USD price; after pay, order status advances (`placed` → 
 - Language commands are English-first (voice dictation helps)  
 - AI is metered per token (Overpay), not unlimited  
 
----
-
-*API reference for developers and judges: [document/overpay.md](document/overpay.md)*

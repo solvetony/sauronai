@@ -102,7 +102,7 @@ function ProductGrid ({ component, onAction, busy }) {
                         src={String(p.image).replaceAll('&amp;', '&')}
                         alt=''
                         referrerPolicy='no-referrer'
-                        loading='lazy'
+                        loading={i < 6 ? 'eager' : 'lazy'}
                         onError={e => {
                           e.currentTarget.style.display = 'none'
                           e.currentTarget.parentElement?.classList.add('empty')
@@ -172,6 +172,27 @@ function ProductGrid ({ component, onAction, busy }) {
         </div>
       )}
     </section>
+  )
+}
+
+function Pager ({ result, onAction, busy }) {
+  const p = result.params || {}
+  if (!p.page && result.workflow !== 'shop') return null
+  const page = Number(p.page || 1)
+  const hasPrev = page > 1
+  const hasNext = p.hasMore !== false && (p.hasMore || (result.workflow === 'shop'))
+  const go = (n) => {
+    const q = (p.q || '').trim()
+    const cat = (p.category || '').trim()
+    const scope = [cat || q, 'page ' + n].filter(Boolean).join(' ').trim()
+    onAction({ action: 'send', text: 'shop ' + scope })
+  }
+  return (
+    <div className='pager'>
+      <button type='button' disabled={busy || !hasPrev} onClick={() => go(page - 1)}>Previous</button>
+      <span className='pager-page'>Page {page}</span>
+      <button type='button' disabled={busy || !hasNext} onClick={() => go(page + 1)}>Next</button>
+    </div>
   )
 }
 
@@ -320,6 +341,7 @@ export default function Dashboard ({ result, onAction, busy }) {
         </div>
       ))}
 
+      <Pager result={result} onAction={onAction} busy={busy} />
       {(result.notes || []).filter(Boolean).length > 0 && (
         <ul className='notes'>
           {result.notes.filter(Boolean).map((note, i) => <li key={i}>{note}</li>)}

@@ -1276,32 +1276,32 @@ select.ai-model {
 /* —— Chat / AI model chips —— */
 .mode-chips {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0 14px 2px;
-  padding: 2px 0
+  flex-wrap: nowrap;
+  gap: 6px;
+  margin: 0 14px 4px;
+  padding: 2px 0;
+  overflow-x: auto;
+  scrollbar-width: none
+}
+
+.mode-chips::-webkit-scrollbar {
+  display: none
 }
 
 .mode-chip {
   margin: 0;
+  flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 7px 12px;
+  padding: 5px 10px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, .75);
+  background: rgba(255, 255, 255, .7);
   color: #33415c;
   border: 1px solid #d7ddf3;
-  font-size: 13px;
-  font-weight: 600
-}
-
-.mode-chip small {
-  display: block;
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: .04em;
-  color: #8b96ad
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap
 }
 
 .mode-chip.active {
@@ -1310,12 +1310,29 @@ select.ai-model {
   color: #fff
 }
 
-.mode-chip.active small {
-  color: #ddd6ff
-}
-
 .mode-chip:enabled:hover {
   background: #4730ae;
   border-color: #4730ae;
   color: #fff
+}
+
+
+
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 14px 0 4px
+}
+
+.pager button {
+  margin: 0;
+  min-width: 96px
+}
+
+.pager-page {
+  font-size: 13px;
+  font-weight: 650;
+  color: #53617b
 }

@@ -31,6 +31,7 @@ export function useAgent () {
   const [startupError, setStartupError] = useState('')
   const [cards, setCards] = useState([])
   const [credits, setCredits] = useState(null)
+  const [aiModels, setAiModels] = useState([])
   const snapshot = useRef(0)
   const messageId = useRef(0)
   const lastSync = useRef(0)
@@ -59,6 +60,17 @@ export function useAgent () {
     } catch {}
   }, [])
 
+  const loadModels = useCallback(async () => {
+    try {
+      let data = await request('/api/agent', { action: 'models_snapshot' })
+      if (data?.error) {
+        await request('/api/agent')
+        data = await request('/api/agent', { action: 'models_snapshot' })
+      }
+      if (data?.models?.models?.length) setAiModels(data.models.models)
+    } catch {}
+  }, [])
+
   useEffect(() => {
     let active = true
     const refresh = () => request('/api/agent').then(data => {
@@ -74,6 +86,7 @@ export function useAgent () {
     refresh().then(() => {
       if (!active) return
       loadCredits()
+      loadModels()
       const creditTimer = setInterval(() => { if (active) loadCredits() }, 30000)
       cleanupCredits.current = () => clearInterval(creditTimer)
     })
@@ -83,7 +96,7 @@ export function useAgent () {
       clearInterval(timer)
       cleanupCredits.current?.()
     }
-  }, [apply, loadCredits])
+  }, [apply, loadCredits, loadModels])
 
   const send = async (payload, label) => {
     if (!ready || thinking.current) return
@@ -161,6 +174,7 @@ export function useAgent () {
     ready,
     cards,
     credits,
+    aiModels,
     refreshCredits: loadCredits,
     startupError
   }
