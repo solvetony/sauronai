@@ -30,6 +30,7 @@ export function useAgent () {
   const [ready, setReady] = useState(false)
   const [startupError, setStartupError] = useState('')
   const [cards, setCards] = useState([])
+  const [credits, setCredits] = useState(null)
   const snapshot = useRef(0)
   const messageId = useRef(0)
   const lastSync = useRef(0)
@@ -45,6 +46,19 @@ export function useAgent () {
     }
   }, [])
 
+  const cleanupCredits = useRef(null)
+  const loadCredits = useCallback(async () => {
+    try {
+      let data = await request('/api/agent', { action: 'credits_snapshot' })
+      if (data?.error) {
+        // Session cookie missing — start one, then retry.
+        await request('/api/agent')
+        data = await request('/api/agent', { action: 'credits_snapshot' })
+      }
+      if (data?.credits) setCredits(data.credits)
+    } catch {}
+  }, [])
+
   useEffect(() => {
     let active = true
     const refresh = () => request('/api/agent').then(data => {
@@ -56,13 +70,20 @@ export function useAgent () {
     }).catch(() => {
       if (active) setStartupError('Session unavailable. Reload the page.')
     })
-    refresh()
+    // Session cookie is set by GET — only then may we POST (credits).
+    refresh().then(() => {
+      if (!active) return
+      loadCredits()
+      const creditTimer = setInterval(() => { if (active) loadCredits() }, 30000)
+      cleanupCredits.current = () => clearInterval(creditTimer)
+    })
     const timer = setInterval(refresh, 20000)
     return () => {
       active = false
       clearInterval(timer)
+      cleanupCredits.current?.()
     }
-  }, [apply])
+  }, [apply, loadCredits])
 
   const send = async (payload, label) => {
     if (!ready || thinking.current) return
@@ -91,9 +112,14 @@ export function useAgent () {
         error: Boolean(data.error)
       }])
     }
-    apply(data)
-    thinking.current = false
-    setIsThinking(false)
+    try {
+      apply(data)
+      if (data?.credits) setCredits(data.credits)
+      else loadCredits()
+    } finally {
+      thinking.current = false
+      setIsThinking(false)
+    }
   }
 
   const sendMessage = (input) => {
@@ -134,6 +160,8 @@ export function useAgent () {
     isThinking,
     ready,
     cards,
+    credits,
+    refreshCredits: loadCredits,
     startupError
   }
 }

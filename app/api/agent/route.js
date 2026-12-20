@@ -1,7 +1,6 @@
 import { NextResponse } from 'next/server'
-import { runAgent } from '../../../lib/agent.js'
-import { cards, open } from '../../../lib/watch.js'
-import { Notice } from '../../../lib/market.js'
+import { runAgent, Notice } from '../../../lib/agent.js'
+import { open } from '../../../lib/watch.js'
 
 const cookie = 'sauron_session'
 const lifetime = 30 * 86400
@@ -55,7 +54,7 @@ function messages (id) {
 function reply (id, data = {}) {
   return NextResponse.json({
     ...data,
-    cards: cards(store(), id),
+    cards: [],
     messages: messages(id),
     snapshot: Date.now()
   }, { headers: { 'Cache-Control': 'private, no-store' } })

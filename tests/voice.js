@@ -124,4 +124,6 @@ test('crypto glossary fixes Solana and option terms', () => {
   assert.equal(applyCryptoGlossary('show me the Solana price'), 'show me the Solana price')
   assert.equal(applyCryptoGlossary('if I hold this dip'), 'if I hold this dip')
   assert.equal(applyCryptoGlossary('usd eur gbp'), 'USD EUR GBP')
+  assert.equal(applyCryptoGlossary('pay with z cash'), 'pay with Zcash')
+  assert.equal(applyCryptoGlossary('zec balance'), 'ZEC balance')
 })
