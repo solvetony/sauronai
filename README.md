@@ -1,5 +1,11 @@
 # SauronAI · Buy with Zcash (Overpay)
 
+**Your personal buyer — shop and pay with Zcash.**
+
+[![Live](https://img.shields.io/badge/Live-overpay.hda.me-2346bd?style=flat-square)](https://overpay.hda.me)
+[![Overpay](https://img.shields.io/badge/Powered%20by-Overpay-1a1a2e?style=flat-square)](https://overpay.com)
+[![License](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
+
 Chat product that finds items and **buys them on Amazon with Zcash** (via [Overpay](https://overpay.com)), and links into the Overpay Shop. Built for the [Open for Business](https://buildz.cash/challenge/overpay) challenge.
 
 ## 1. Team
@@ -118,5 +124,10 @@ Quote shows one final USD price; after pay, order status advances (`placed` → 
 - Quote wait is async (seconds to a minute); long ASIN waits may time out  
 - Requires Overpay credits; `insufficient_credits` must be topped up in ZEC  
 - Language commands are English-first (voice dictation helps)  
-- AI is metered per token (Overpay), not unlimited  
+- AI is metered per token (Overpay), not unlimited
 
+## License
+
+SauronAI is open-source software released under the [MIT License](LICENSE).
+
+Overpay, Amazon, and third-party product names and marks remain subject to their respective owners’ terms.
