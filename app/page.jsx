@@ -84,10 +84,10 @@ export default function Home () {
               </button>
             ))}
           </div>
-          <span className='credits-pill' title={credits?.error || 'Overpay merchant credits'}>
+          <span className='credits-pill' title={credits?.error || t('creditsTitle')}>
             {creditLabel}
           </span>
-          <button type='button' className='linkish' onClick={() => refreshCredits()}>Refresh</button>
+          <button type='button' className='linkish' onClick={() => refreshCredits()}>{t('refresh')}</button>
         </div>
       </header>
 
@@ -208,7 +208,7 @@ export default function Home () {
 
       <aside>
         <h2>{t('wallet')}</h2>
-        <p className='muted'>Zcash-funded Overpay credits <strong>{creditLabel}</strong>. Nothing is charged until you accept a quote.</p>
+        <p className='muted'>{t('walletSub')} <strong>{creditLabel}</strong>. {t('walletNote')}</p>
         <div className='aside-actions'>
           <button type='button' onClick={() => send('credits')}>{t('balance')}</button>
           <button type='button' onClick={() => send('load 10')}>{t('load10')}</button>
@@ -216,9 +216,9 @@ export default function Home () {
         </div>
         <h2>{t('howto')}</h2>
         <ol className='howto'>
-          <li>Buy using Overpay</li>
+          <li>{t('step1')}</li>
           <li>{t('step2')} <strong>{t('step2b')}</strong></li>
-          <li>Enter US address and <strong>pay with credits</strong></li>
+          <li>{t('step3')} <strong>{t('step3b')}</strong></li>
           <li>{t('step4')}</li>
         </ol>
       </aside>

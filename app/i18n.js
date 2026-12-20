@@ -30,12 +30,12 @@ const dict = {
     placeholder: 'shop, search, buy <amazon link>, credits…',
     placeholderAi: 'Ask the selected model…',
     wallet: 'Wallet',
-    walletSub: 'Overpay credits',
+    walletSub: 'Zcash-funded Overpay credits',
     walletNote: 'Nothing is charged until you accept a quote.',
     balance: 'Balance & ledger',
     load10: 'Load $10 (ZEC)',
     howto: 'How it works',
-    step1: 'Find an item in Shop or search',
+    step1: 'Buy using Overpay',
     step2: 'Wait for a',
     step2b: 'delivered quote',
     step3: 'US address and',
@@ -72,7 +72,8 @@ const dict = {
     previous: 'Previous',
     next: 'Next',
     page: 'Page',
-    loadMore: 'Load more'
+    loadMore: 'Load more',
+    addrRequired: 'Complete the US shipping address.'
   },
   kk: {
     brand: 'SauronAI',
@@ -95,15 +96,15 @@ const dict = {
     placeholder: 'дүкен, іздеу, сатып алу <amazon link>, несиелер…',
     placeholderAi: 'Таңдалған модельге сұрақ…',
     wallet: 'Әмиян',
-    walletSub: 'Overpay несиелері',
+    walletSub: 'Zcash қорытындысындағы Overpay несиелері',
     walletNote: 'Баға ұсынысын қабылдағанға дейін ештеңе есептен шығарылмайды.',
     balance: 'Баланс және шот',
     load10: '$10 жүктеу (ZEC)',
     howto: 'Бұл қалай жұмыс істейді',
-    step1: 'Дүкеннен немесе іздеуден тауар табыңыз',
+    step1: 'Overpay арқылы сатып алыңыз',
     step2: 'Күтіңіз',
-    step2b: 'жеткізу бағасын',
-    step3: 'АҚШ мекенжайы және',
+    step2b: 'қорытынды жеткізу бағасын',
+    step3: 'US мекенжайы және',
     step3b: 'несиемен төлеңіз',
     step4: 'Тапсырысты осы жерден бақылаңыз',
     refresh: 'Жаңарту',
@@ -118,7 +119,7 @@ const dict = {
     modelPicker: 'Чат немесе AI моделі',
     creditsTitle: 'Overpay несиелері',
     creditsEmpty: 'Несиелер…',
-    shipTitle: 'АҚШ жеткізу · бағаны қабылдап, несиемен төлеу',
+    shipTitle: 'US жеткізу · бағаны қабылдап, несиемен төлеу',
     firstName: 'Аты',
     lastName: 'Тегі',
     addr1: 'Мекенжай жолы 1',
@@ -137,7 +138,8 @@ const dict = {
     previous: 'Алдыңғы',
     next: 'Келесі',
     page: 'Бет',
-    loadMore: 'Көбірек жүктеу'
+    loadMore: 'Көбірек жүктеу',
+    addrRequired: 'US жеткізу мекенжайын толтырыңыз.'
   },
   ru: {
     brand: 'SauronAI',
@@ -160,14 +162,14 @@ const dict = {
     placeholder: 'магазин, поиск, купить <amazon link>, кредиты…',
     placeholderAi: 'Спросите выбранную модель…',
     wallet: 'Кошелёк',
-    walletSub: 'Кредиты Overpay',
+    walletSub: 'Кредиты Overpay на Zcash',
     walletNote: 'Ничего не списывается, пока вы не примете цену.',
     balance: 'Баланс и операции',
     load10: 'Пополнить $10 (ZEC)',
     howto: 'Как это работает',
-    step1: 'Найдите товар в магазине или через поиск',
+    step1: 'Покупайте через Overpay',
     step2: 'Дождитесь',
-    step2b: 'итоговой цены',
+    step2b: 'итоговой цены с доставкой',
     step3: 'Адрес в США и',
     step3b: 'оплата кредитами',
     step4: 'Отслеживайте заказ здесь',
@@ -202,7 +204,8 @@ const dict = {
     previous: 'Назад',
     next: 'Далее',
     page: 'Страница',
-    loadMore: 'Показать ещё'
+    loadMore: 'Показать ещё',
+    addrRequired: 'Заполните адрес доставки в США.'
   }
 }
 

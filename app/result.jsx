@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { getLang, makeT } from './i18n'
 
 function fmt (v) {
   if (v == null || v === '') return '—'
@@ -78,6 +79,7 @@ function CategoryChips ({ component, onAction }) {
 }
 
 function ProductGrid ({ component, onAction, busy }) {
+  const t = makeT(getLang())
   const [selected, setSelected] = useState(null)
   const [qty, setQty] = useState(1)
   const rows = component.rows || []
@@ -128,14 +130,14 @@ function ProductGrid ({ component, onAction, busy }) {
                       className='product-cta'
                       disabled={busy}
                       onClick={() => onAction({ action: 'buy', asin: p.asin, link: p.url, quantity: active ? qty : 1 })}
-                    >{p.cta || 'Buy · quote'}
+                    >{p.cta || t('buyQuote')}
                     </button>
                   )}
                   {p.cartUrl && (
-                    <a className='product-cta ghost' href={p.cartUrl} target='_blank' rel='noreferrer'>{p.cta || 'Shop cart'}</a>
+                    <a className='product-cta ghost' href={p.cartUrl} target='_blank' rel='noreferrer'>{p.cta || t('shopCart')}</a>
                   )}
                   {p.url && (
-                    <a className='linkish' href={p.url} target='_blank' rel='noreferrer'>Details</a>
+                    <a className='linkish' href={p.url} target='_blank' rel='noreferrer'>{t('details')}</a>
                   )}
                 </div>
               </div>
@@ -152,7 +154,7 @@ function ProductGrid ({ component, onAction, busy }) {
             max={100}
             value={qty}
             onChange={e => setQty(Math.max(1, Math.min(100, Number(e.target.value) || 1)))}
-            aria-label='Quantity'
+            aria-label={t('qty')}
           />
           <button
             type='button'
@@ -167,7 +169,7 @@ function ProductGrid ({ component, onAction, busy }) {
                 window.open(p.cartUrl, '_blank', 'noreferrer')
               }
             }}
-          >Buy selected
+          >{t('buySelected')}
           </button>
         </div>
       )}
@@ -176,6 +178,7 @@ function ProductGrid ({ component, onAction, busy }) {
 }
 
 function Pager ({ result, onAction, busy }) {
+  const t = makeT(getLang())
   const p = result.params || {}
   if (!p.page && result.workflow !== 'shop') return null
   const page = Number(p.page || 1)
@@ -189,14 +192,15 @@ function Pager ({ result, onAction, busy }) {
   }
   return (
     <div className='pager'>
-      <button type='button' disabled={busy || !hasPrev} onClick={() => go(page - 1)}>Previous</button>
-      <span className='pager-page'>Page {page}</span>
-      <button type='button' disabled={busy || !hasNext} onClick={() => go(page + 1)}>Next</button>
+      <button type='button' disabled={busy || !hasPrev} onClick={() => go(page - 1)}>{t('previous')}</button>
+      <span className='pager-page'>{t('page')} {page}</span>
+      <button type='button' disabled={busy || !hasNext} onClick={() => go(page + 1)}>{t('next')}</button>
     </div>
   )
 }
 
 function QuoteCheckout ({ result, onAction, busy }) {
+  const t = makeT(getLang())
   const [address, setAddress] = useState({
     first_name: '',
     last_name: '',
@@ -217,28 +221,28 @@ function QuoteCheckout ({ result, onAction, busy }) {
       onSubmit={e => {
         e.preventDefault()
         if (!address.first_name || !address.last_name || !address.address_line1 || !address.city || !address.state || !address.zip_code) {
-          setError('Complete the US shipping address.')
+          setError(t('addrRequired'))
           return
         }
         setError('')
         onAction({ action: 'checkout', orderId: p.orderId, address })
       }}
     >
-      <h4>US shipping · accepts quote and pays with credits</h4>
+      <h4>{t('shipTitle')}</h4>
       <div className='address-grid'>
-        <input placeholder='First name' value={address.first_name} onChange={set('first_name')} required />
-        <input placeholder='Last name' value={address.last_name} onChange={set('last_name')} required />
-        <input placeholder='Address line 1' value={address.address_line1} onChange={set('address_line1')} required />
-        <input placeholder='Address line 2 (optional)' value={address.address_line2} onChange={set('address_line2')} />
-        <input placeholder='City' value={address.city} onChange={set('city')} required />
-        <input placeholder='State (TX)' maxLength={2} value={address.state} onChange={set('state')} required />
-        <input placeholder='ZIP' value={address.zip_code} onChange={set('zip_code')} required />
-        <input placeholder='Phone (optional)' value={address.phone} onChange={set('phone')} />
+        <input placeholder={t('firstName')} value={address.first_name} onChange={set('first_name')} required />
+        <input placeholder={t('lastName')} value={address.last_name} onChange={set('last_name')} required />
+        <input placeholder={t('addr1')} value={address.address_line1} onChange={set('address_line1')} required />
+        <input placeholder={t('addr2')} value={address.address_line2} onChange={set('address_line2')} />
+        <input placeholder={t('city')} value={address.city} onChange={set('city')} required />
+        <input placeholder={t('state')} maxLength={2} value={address.state} onChange={set('state')} required />
+        <input placeholder={t('zip')} value={address.zip_code} onChange={set('zip_code')} required />
+        <input placeholder={t('phone')} value={address.phone} onChange={set('phone')} />
       </div>
       {error && <p className='error'>{error}</p>}
       <div className='dashboard-actions'>
-        <button type='submit' disabled={busy}>Accept quote &amp; pay</button>
-        <button type='button' disabled={busy} onClick={() => onAction({ action: 'decline', orderId: p.orderId })}>Decline</button>
+        <button type='submit' disabled={busy}>{t('acceptPay')}</button>
+        <button type='button' disabled={busy} onClick={() => onAction({ action: 'decline', orderId: p.orderId })}>{t('decline')}</button>
       </div>
     </form>
   )
@@ -292,6 +296,7 @@ function ComponentView ({ component, onAction, busy }) {
 }
 
 export default function Dashboard ({ result, onAction, busy }) {
+  const t = makeT(getLang())
   const [showJson, setShowJson] = useState(false)
   const components = (result.components || []).filter(Boolean)
   const orderId = result.params?.orderId
@@ -311,14 +316,14 @@ export default function Dashboard ({ result, onAction, busy }) {
             disabled={busy}
             onClick={() => onAction(orderId ? { action: 'poll_order', orderId } : { action: 'refresh', workflow: result.workflow, intent: result.workflow })}
           >
-            {canPoll ? 'Refresh status' : 'Refresh'}
+            {canPoll ? t('refresh') : t('refresh')}
           </button>
           {orderId && result.workflow === 'amazon-quote' && (
             <button
               type='button'
               disabled={busy}
               onClick={() => onAction({ action: 'decline', orderId })}
-            >Decline
+            >{t('decline')}
             </button>
           )}
           {result.params?.cartUrl && (
