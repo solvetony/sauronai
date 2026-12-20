@@ -5,21 +5,24 @@ import { useAgent } from './hooks/useAgent'
 import { useVoiceInput } from './hooks/useVoiceInput'
 import Dashboard from './result'
 import VoiceInput, { VoicePanel } from './components/voice/VoiceInput'
+import { LANGS, getLang, makeT, setLang } from './i18n'
 
-const prompts = [
-  { label: 'Overpay Shop', cmd: 'shop' },
-  { label: 'Search Amazon', cmd: 'search wireless mouse' },
-  {
-    label: 'Buy from an Amazon link',
-    fill: 'buy https://www.amazon.com/dp/',
-    hint: 'Paste the product id after /dp/ (for example B08N5WRWNW).'
-  },
-  { label: 'My orders', cmd: 'orders' },
-  { label: 'Credits', cmd: 'credits' },
-  { label: 'Load $10 with ZEC', cmd: 'load 10' },
-  { label: 'Account', cmd: 'account' },
-  { label: 'Help', cmd: 'help' }
-]
+function promptList (t) {
+  return [
+    { label: t('shop'), cmd: 'shop' },
+    { label: t('search'), cmd: 'search wallet' },
+    {
+      label: t('buyLink'),
+      fill: 'buy https://www.amazon.com/dp/',
+      hint: t('buyHint')
+    },
+    { label: t('orders'), cmd: 'orders' },
+    { label: t('credits'), cmd: 'credits' },
+    { label: t('loadZec'), cmd: 'load 10' },
+    { label: t('account'), cmd: 'account' },
+    { label: t('help'), cmd: 'help' }
+  ]
+}
 
 function Icon ({ path }) {
   return (
@@ -32,6 +35,9 @@ function Icon ({ path }) {
 export default function Home () {
   const [input, setInput] = useState('')
   const [aiModel, setAiModel] = useState('')
+  const [lang, setLangState] = useState(typeof window === 'undefined' ? 'en' : getLang())
+  const t = makeT(lang)
+  const prompts = promptList(t)
   const { messages, sendMessage, runAction, clearChat, isThinking, ready, startupError, credits, refreshCredits, aiModels } = useAgent()
   const [limit, setLimit] = useState(null)
   const visible = messages.slice(0, limit ?? messages.length)
@@ -65,8 +71,19 @@ export default function Home () {
   return (
     <main>
       <header>
-        <b>SauronAI</b>
+        <b>{t('brand')}</b>
         <div className='header-actions'>
+          <div className='lang-switch' role='group' aria-label='Language'>
+            {LANGS.map(l => (
+              <button
+                key={l.id}
+                type='button'
+                className={'lang-btn' + (lang === l.id ? ' active' : '')}
+                onClick={() => { setLang(l.id); setLangState(l.id) }}
+              >{l.label}
+              </button>
+            ))}
+          </div>
           <span className='credits-pill' title={credits?.error || 'Overpay merchant credits'}>
             {creditLabel}
           </span>
@@ -76,9 +93,9 @@ export default function Home () {
 
       <section className='chat'>
         {messages.length > 0 && (
-          <nav aria-label='Chat'>
-            <button aria-label='Back' title='Back' disabled={isThinking} onClick={() => setLimit(visible.length ? visible.length - 2 : null)}><Icon path='M20 12H4m7-7-7 7 7 7' /></button>
-            <button aria-label='Home' title='Home' disabled={!visible.length || isThinking} onClick={() => setLimit(0)}><Icon path='M3 10l9-8 9 8v11h-6v-7H9v7H3Z' /></button>
+          <nav aria-label={t('chatNav')}>
+            <button aria-label={t('back')} title={t('back')} disabled={isThinking} onClick={() => setLimit(visible.length ? visible.length - 2 : null)}><Icon path='M20 12H4m7-7-7 7 7 7' /></button>
+            <button aria-label={t('home')} title={t('home')} disabled={!visible.length || isThinking} onClick={() => setLimit(0)}><Icon path='M3 10l9-8 9 8v11h-6v-7H9v7H3Z' /></button>
             <button aria-label='Scroll to top' title='Scroll to top' disabled={!visible.length || isThinking} onClick={() => conversation.current?.scrollTo({ top: 0, behavior: 'smooth' })}><Icon path='M12 19V5m-7 7 7-7 7 7' /></button>
             <button aria-label='Scroll to bottom' title='Scroll to bottom' disabled={!visible.length || isThinking} onClick={() => { const el = conversation.current; if (el) el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' }) }}><Icon path='M12 5v14m7-7-7 7-7-7' /></button>
             <button className='nav-clear' aria-label='Clear chat' title='Clear chat' disabled={isThinking} onClick={clear}><Icon path='M3 6h18M8 6V4h8v2M19 6l-1 15H6L5 6M10 11v6M14 11v6' /></button>
@@ -139,18 +156,18 @@ export default function Home () {
               )}
             </div>
           ))}
-          {isThinking && <p className='thinking'>Working…</p>}
+          {isThinking && <p className='thinking'>{t('working')}</p>}
           {startupError && <p role='alert' className='error'>{startupError}</p>}
         </div>
 
-        <div className='mode-chips' role='tablist' aria-label='Chat or AI model'>
+        <div className='mode-chips' role='tablist' aria-label={t('modelPicker')}>
           <button
             type='button'
             role='tab'
             aria-selected={!aiModel}
             className={'mode-chip' + (!aiModel ? ' active' : '')}
             onClick={() => setAiModel('')}
-          >Chat
+          >{t('chat')}
           </button>
           {aiModels.map(m => (
             <button
@@ -177,32 +194,32 @@ export default function Home () {
         >
           <input
             ref={field}
-            aria-label='Message'
-            placeholder={aiModel ? 'Ask the selected model…' : 'shop, search, buy <amazon link>, credits…'}
+            aria-label={t('message')}
+            placeholder={aiModel ? t('placeholderAi') : t('placeholder')}
             maxLength={4000}
             value={input}
             onChange={e => setInput(e.target.value)}
           />
           <VoiceInput voice={voice} disabled={busy} />
-          <button disabled={busy || !input.trim()}>{aiModel ? 'Ask AI' : 'Send'}</button>
+          <button disabled={busy || !input.trim()}>{aiModel ? t('askAi') : t('send')}</button>
         </form>
         <VoicePanel voice={voice} />
       </section>
 
       <aside>
-        <h2>Wallet</h2>
+        <h2>{t('wallet')}</h2>
         <p className='muted'>Zcash-funded Overpay credits <strong>{creditLabel}</strong>. Nothing is charged until you accept a quote.</p>
         <div className='aside-actions'>
-          <button type='button' onClick={() => send('credits')}>Balance & ledger</button>
-          <button type='button' onClick={() => send('load 10')}>Load $10 (ZEC)</button>
-          <button type='button' onClick={() => send('orders')}>Orders</button>
+          <button type='button' onClick={() => send('credits')}>{t('balance')}</button>
+          <button type='button' onClick={() => send('load 10')}>{t('load10')}</button>
+          <button type='button' onClick={() => send('orders')}>{t('orders')}</button>
         </div>
-        <h2>How it works</h2>
+        <h2>{t('howto')}</h2>
         <ol className='howto'>
           <li>Buy using Overpay</li>
-          <li>Wait for a <strong>delivered quote</strong></li>
+          <li>{t('step2')} <strong>{t('step2b')}</strong></li>
           <li>Enter US address and <strong>pay with credits</strong></li>
-          <li>Track the order here</li>
+          <li>{t('step4')}</li>
         </ol>
       </aside>
     </main>

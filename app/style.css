@@ -1336,3 +1336,33 @@ select.ai-model {
   font-weight: 650;
   color: #53617b
 }
+
+
+.lang-switch {
+  display: inline-flex;
+  gap: 4px;
+  margin-right: 6px
+}
+
+.lang-btn {
+  margin: 0;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: transparent;
+  color: #53617b;
+  border: 1px solid transparent;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .04em
+}
+
+.lang-btn.active {
+  background: #5944cd;
+  border-color: #5944cd;
+  color: #fff
+}
+
+.lang-btn:enabled:hover {
+  background: #eeeaff;
+  border-color: #d7ddf3
+}

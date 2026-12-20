@@ -78,6 +78,10 @@ cp .env.example .env
 
 `pnpm i` installs from `pnpm-lock.yaml` and runs approved build scripts (`esbuild`, `protobufjs` in `pnpm-workspace.yaml`).
 
+## Localization
+
+UI languages: **English (default)**, **Қазақша (kk)**, **Русский (ru)**
+
 ## 5. Running the Project
 
 **Configuration**
